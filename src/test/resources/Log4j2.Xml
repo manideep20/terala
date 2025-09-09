@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+
+  <Appenders>
+    <!-- Console (optional) -->
+    <Console name="CONSOLE" target="SYSTEM_OUT">
+      <PatternLayout pattern="%d{HH:mm:ss} [%t] %-5p %c - %m%n"/>
+    </Console>
+
+    <!-- Single file containing only DEBUG and ERROR -->
+    <File name="ALL_LOG" fileName="logs/all.log">
+      <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c - %m%n"/>
+      <Filters>
+        <!-- Accept DEBUG and ERROR+, deny others -->
+        <ThresholdFilter level="DEBUG" onMatch="ACCEPT" onMismatch="DENY"/>
+      </Filters>
+    </File>
+  </Appenders>
+
+  <Loggers>
+    <!-- Package-specific debug -->
+    <Logger name="org.example" level="DEBUG" additivity="false">
+      <AppenderRef ref="ALL_LOG"/>
+    </Logger>
+
+    <!-- Root logger -->
+    <Root level="Info">
+      <AppenderRef ref="ALL_LOG"/>
+    </Root>
+  </Loggers>
+
+</Configuration>
